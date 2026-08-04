@@ -93,6 +93,9 @@ pub enum Command {
 
     /// 健康检查与修复
     Doctor(commands::doctor::Args),
+
+    /// 交互式搜索安装
+    Si(commands::si::Args),
 }
 
 #[cfg(test)]
@@ -178,5 +181,14 @@ mod tests {
     fn no_subcommand_shows_help() {
         let result = Cli::try_parse_from(["hit"]);
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn parse_si_with_query() {
+        let cli = Cli::try_parse_from(["hit", "si", "git"]).unwrap();
+        match cli.command {
+            Command::Si(args) => assert_eq!(args.query, "git"),
+            _ => panic!("期望 Si 子命令"),
+        }
     }
 }

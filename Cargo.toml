@@ -67,6 +67,7 @@ supports-color = "2"
 terminal_size = "0.3"
 is-terminal = "0.4"
 tabled = "0.16"
+dialoguer = "0.11"
 
 [profile.release]
 opt-level = 3

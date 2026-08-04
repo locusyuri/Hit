@@ -84,6 +84,7 @@ fn run() -> anyhow::Result<()> {
         Command::Unhold(args) => commands::unhold::execute(args, &session),
         Command::Config(args) => commands::config::execute(args, &session),
         Command::Doctor(args) => commands::doctor::execute(args, &session),
+        Command::Si(args) => commands::si::execute(args, &session),
     };
 
     progress.stop();

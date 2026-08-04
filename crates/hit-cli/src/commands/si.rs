@@ -60,22 +60,31 @@ pub fn execute(args: &Args, session: &Session) -> anyhow::Result<()> {
         return Ok(());
     }
 
-    // 3. 构建选择列表
+    // 3. 计算各列最大宽度，实现对齐
+    let max_name = results.iter().map(|p| p.name.len()).max().unwrap_or(0);
+    let max_version = results.iter().map(|p| p.version.len()).max().unwrap_or(0);
+    let max_bucket = results.iter().map(|p| p.bucket.len()).max().unwrap_or(0);
+
+    // 构建对齐的选择列表
     let items: Vec<String> = results
         .iter()
         .map(|p| {
             format!(
-                "{} {} [{}]  {}",
+                "{:<name_width$}  {:<version_width$}  [{:<bucket_width$}]  {}",
                 p.name,
                 p.version,
                 p.bucket,
-                truncate(&p.description, 40)
+                truncate(&p.description, 40),
+                name_width = max_name,
+                version_width = max_version,
+                bucket_width = max_bucket
             )
         })
         .collect();
 
-    // 4. dialoguer 交互选择
-    let selection = dialoguer::Select::new()
+    // 4. dialoguer 交互选择（带高亮样式）
+    let theme = dialoguer::theme::ColorfulTheme::default();
+    let selection = dialoguer::Select::with_theme(&theme)
         .with_prompt("选择要安装的软件（↑↓ 选择，Enter 确认，Esc 取消）")
         .items(&items)
         .default(0)
@@ -102,7 +111,7 @@ pub fn execute(args: &Args, session: &Session) -> anyhow::Result<()> {
             .map(|p| format!("{} ({})", p.bucket, p.version))
             .collect();
 
-        let bucket_selection = dialoguer::Select::new()
+        let bucket_selection = dialoguer::Select::with_theme(&theme)
             .with_prompt("选择安装来源")
             .items(&bucket_items)
             .default(0)

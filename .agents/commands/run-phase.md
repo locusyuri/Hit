@@ -4,7 +4,7 @@ description: 显示 TODO.md 中指定 Phase 的未完成任务列表
 usage: /run-phase <phase-number>
 ---
 
-从 `docs/TODO.md` 中提取指定 Phase（1-5）的任务状态。
+从 `wiki/plan/TODO.md` 中提取指定 Phase（1-5）的任务状态。
 
 ## 用法
 

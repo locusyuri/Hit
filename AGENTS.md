@@ -8,15 +8,18 @@ Hit 是一个用 Rust 编写的现代 Windows 包管理器，完全兼容 Scoop 
 
 ## 参考文档
 
-实现功能时请按需阅读 `docs/` 下的文档（使用 `@docs/<file>` 按需加载内容，避免一次性读取全部）：
+实现功能时请按需阅读 `wiki/` 下的文档（使用 `@wiki/<file>` 按需加载内容，避免一次性读取全部）。文档结构、权威源与维护约定见 `@wiki/OVERVIEW.md`：
 
-- `@docs/TODO.md` — 具体实现任务清单与进度（根目录）
-- `@docs/plan/PROJECT.md` — 项目描述：功能特性、目录结构、模块职责
-- `@docs/plan/TECH_STACK.md` — 各模块的核心依赖清单
-- `@docs/guides/DEV_FLOW.md` — 开发流程与构建/测试命令
-- `@docs/spec/MANIFEST_FORMAT.md` — Scoop Manifest 格式规范及 Hit 扩展字段（兼容性实现必读）
-- `@docs/spec/REFERENCE_PROJECTS.md` — `ref/` 目录下参考项目（Scoop / Hok / Main）的用途说明
-- `@docs/plan/EUREKA.md` — 灵感速记（一句话点子，详细设计待展开）
+- `@wiki/plan/OVERVIEW.md` — 阶段进度权威：现在做到哪、还剩什么
+- `@wiki/plan/TODO.md` — 具体实现任务清单与逐项状态（Phase 1-3 权威）
+- `@wiki/plan/PROJECT.md` — 项目描述：功能特性、目录结构、模块职责
+- `@wiki/plan/EUREKA.md` — 灵感速记（一句话点子，详细设计待展开）
+- `@wiki/spec/TECH_STACK.md` — 各模块的核心依赖清单
+- `@wiki/spec/DEV_FLOW.md` — 开发流程与构建/测试命令
+- `@wiki/spec/TEST_FLOW.md` — 全命令实测流程与预期结果
+- `@wiki/spec/MANIFEST_FORMAT.md` — Scoop Manifest 格式规范及 Hit 扩展字段（兼容性实现必读）
+- `@wiki/spec/REFERENCE_PROJECTS.md` — `ref/` 目录下参考项目（Scoop / Hok / Main）的用途说明
+- `@wiki/issues/BUGS.md` — 活跃 Bug 记录
 
 > **行为基准**：Scoop 原版 PowerShell 源码位于 `ref/Scoop/`，Rust 架构参考为 `ref/Hok/`，manifest 兼容性测试参照 `ref/Main/`。
 

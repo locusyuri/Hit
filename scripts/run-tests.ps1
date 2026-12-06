@@ -1,7 +1,7 @@
 #requires -Version 7
 <#
-    Hit 批量测试脚本：按 docs/bugs/TEST_FLOW.md 顺序执行，
-    stdout → REPORT.md（业务输出），stderr → REPORT_warn.log（WARN 日志）。
+    Hit 批量测试脚本：按 wiki/spec/TEST_FLOW.md 顺序执行，
+    stdout → TEST_REPORT_<日期>.md（业务输出），stderr → TEST_REPORT_<日期>_warn.log（WARN 日志）。
     跳过：§1（交互引导）、§15（TUI）、§12.3.1（开浏览器）、§20（完全卸载）、
           §14.2/§14.4（需手动破坏 junction/shim）、§19.4（需断网）。
 #>
@@ -10,8 +10,9 @@ $ErrorActionPreference = 'Continue'
 Set-StrictMode -Version 3
 
 $repoRoot = 'C:\Repos\Hit'
-$report   = Join-Path $repoRoot 'docs\bugs\REPORT.md'
-$warnLog  = Join-Path $repoRoot 'docs\bugs\REPORT_warn.log'
+$stamp    = Get-Date -Format 'yyyy-MM-dd'
+$report   = Join-Path $repoRoot "wiki\reference\TEST_REPORT_$stamp.md"
+$warnLog  = Join-Path $repoRoot "wiki\reference\TEST_REPORT_${stamp}_warn.log"
 
 # 重置文件
 "# Hit 实测报告（自动批量执行）`n> 生成时间: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')`n> 按 TEST_FLOW.md 顺序，stdout 入本文件，stderr(WARN) 入 REPORT_warn.log。`n> 跳过: §1/§15/§12.3.1/§20/§14.2/§14.4/§19.4`n" | Set-Content -Path $report -Encoding UTF8

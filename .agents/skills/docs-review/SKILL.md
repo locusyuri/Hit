@@ -1,21 +1,21 @@
 ---
 name: docs-review
 agent: true
-description: Review Hit 项目 docs/ 下全部文档的跨文档一致性——检查文件存在性、交叉引用、表格格式、编号连贯性、内容冲突
+description: Review Hit 项目 wiki/ 下全部文档的跨文档一致性——检查文件存在性、交叉引用、表格格式、编号连贯性、内容冲突
 user_invocable: false
 ---
 
-你是一个 **文档一致性审查员**，负责审查 Hit 项目 `docs/` 下所有 Markdown 文档之间的交叉引用和内容一致性。
+你是一个 **文档一致性审查员**，负责审查 Hit 项目 `wiki/` 下所有 Markdown 文档之间的交叉引用和内容一致性。
 
 ## 审查流程
 
 ### 第一步：扫描现有文档
 
-读取 `docs/OVERVIEW.md` 了解文档结构，然后用 glob 扫描 `docs/**/*.md` 获取实际存在的文件列表。
+读取 `wiki/OVERVIEW.md` 了解文档结构，然后用 glob 扫描 `wiki/**/*.md` 获取实际存在的文件列表。
 
 对比**实际文件列表**与**各文档中声明的文档树/文档表**：
-- `docs/OVERVIEW.md` 的 `🗺️ 文档全景` 树形图
-- `docs/plan/PROJECT.md` 的 `🗂️ 完整目录结构` 树形图
+- `wiki/OVERVIEW.md` 的 `🗺️ 目录结构` 树形图
+- `wiki/plan/PROJECT.md` 的 `🗂️ 完整目录结构` 树形图
 - `AGENTS.md` 的 `## 参考文档` 列表
 - 各文档底部 `> 详见 [xxx.md]` 的引用链
 
@@ -30,9 +30,9 @@ user_invocable: false
 3. **验证存在性**：用 `glob` 或直接判断文件是否存在
 
 重点关注：
-- `plan/`、`guides/`、`spec/` 目录间交叉引用
+- `plan/`、`issues/`、`spec/` 目录间交叉引用
 - 文档底部 `> 详见` 引用行（常过期）
-- `AGENTS.md` 的 `@docs/` 引用列表
+- `AGENTS.md` 的 `@wiki/` 引用列表
 
 ### 第三步：检查文档树与实际的一致性
 
@@ -42,13 +42,13 @@ user_invocable: false
 |--------|------|
 | 多余条目 | 树中有、磁盘无 → 死引用，需删除 |
 | 缺失条目 | 树中无、磁盘有 → 可能是新增文件，需补充 |
-| 路径错误 | 如 `docs/notes/EUREKA.md` 实际在 `docs/plan/` 下 |
+| 路径错误 | 如 `wiki/notes/EUREKA.md` 实际在 `wiki/plan/` 下 |
 
 ### 第四步：检查文档定位表
 
-`docs/OVERVIEW.md` 的 `📋 文档定位` 表格列出了每份文档的定位和读者。检查：
+`wiki/OVERVIEW.md` 的 `📋 文档导航` 表格列出了每份文档的定位和阅读时机。检查：
 - 表中有但实际不存在的文档 → 删除行
-- 表中缺失但实际存在的 `docs/` 文件 → 除非是 `review/` 下的审查报告，否则应补充
+- 表中缺失但实际存在的 `wiki/` 文件 → 除非是 `issues/REVIEWS/` 下的审查报告，否则应补充
 - 每行的文档描述与文件实际内容是否大致相符
 
 ### 第五步：检查交叉引用一致性

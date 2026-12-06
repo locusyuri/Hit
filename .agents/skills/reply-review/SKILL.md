@@ -22,8 +22,8 @@ disable_model_invocation: false
 
 ## 输入
 
-通过 `$ARGUMENTS` 传入审查报告路径（如 `docs/review/REVIEW_1.3.md`）。
-若未传入，提示用户指定报告文件路径，或用 Glob 扫描 `docs/review/REVIEW_*.md` 列出候选。
+通过 `$ARGUMENTS` 传入审查报告路径（如 `wiki/issues/REVIEWS/REVIEW_1.3.md`）。
+若未传入，提示用户指定报告文件路径，或用 Glob 扫描 `wiki/issues/REVIEWS/REVIEW_*.md` 列出候选。
 
 ---
 
@@ -102,7 +102,7 @@ git commit -m "fix: 根据审查报告修复 <Phase> 问题"
 
 追加回执后单独提交：
 ```bash
-git add docs/review/REVIEW_*.md
+git add wiki/issues/REVIEWS/REVIEW_*.md
 git commit -m "docs: 添加 Phase <N> 审查报告回执"
 ```
 

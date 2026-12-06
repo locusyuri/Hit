@@ -81,7 +81,7 @@ hit/
 │   ├── hit-common/      # 公共工具库（config/session/event/error）
 │   ├── hit-shim/        # Shim 代理（零外部依赖，~200KB）
 │   └── hit-test-utils/  # 共享测试 fixture
-├── docs/                # 项目文档与审查报告
+├── wiki/                # 项目文档与审查报告
 ├── scripts/
 │   └── install-hit.ps1  # 安装脚本（交互式/静默）
 ├── ref/                 # Scoop / Hok 参考实现

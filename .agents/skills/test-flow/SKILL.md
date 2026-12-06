@@ -1,6 +1,6 @@
 ---
 name: test-flow
-description: Hit 项目实测流程专用 skill。按 TEST_FLOW.md 执行完整命令测试，生成 REPORT.md 测试报告，并更新 BUGS.md 记录新发现的问题。
+description: Hit 项目实测流程专用 skill。按 TEST_FLOW.md 执行完整命令测试，生成 TEST_REPORT 测试报告，并更新 BUGS.md 记录新发现的问题。
 license: MIT
 compatibility: Hit 项目
 metadata:
@@ -12,15 +12,15 @@ disable_model_invocation: false
 
 # test-flow — Hit 项目实测流程
 
-按 `docs/bugs/TEST_FLOW.md` 定义的完整流程执行命令测试，生成测试报告并更新 bug 记录。
+按 `wiki/spec/TEST_FLOW.md` 定义的完整流程执行命令测试，生成测试报告并更新 bug 记录。
 
 ## 核心原则
 
 **严格遵守：只测试，不修改代码。**
 
 - 仅执行测试命令并记录结果
-- 将发现的问题写入 `docs/bugs/BUGS.md`
-- 将完整测试输出写入 `docs/bugs/REPORT.md`
+- 将发现的问题写入 `wiki/issues/BUGS.md`
+- 将完整测试输出写入 `wiki/reference/TEST_REPORT_<日期>.md`
 - **禁止**对源代码进行任何修改
 - **禁止**修复发现的 bug（除非用户明确要求）
 
@@ -30,10 +30,10 @@ disable_model_invocation: false
 
 | 文档 | 路径 | 用途 |
 |------|------|------|
-| TEST_FLOW.md | `docs/bugs/TEST_FLOW.md` | 测试用例清单和预期结果 |
-| REPORT.md | `docs/bugs/REPORT.md` | 测试报告输出文件 |
-| BUGS.md | `docs/bugs/BUGS.md` | Bug 记录（新增问题写入） |
-| SOLVED_BUGS.md | `docs/bugs/SOLVED_BUGS.md` | 已解决的 Bug |
+| TEST_FLOW.md | `wiki/spec/TEST_FLOW.md` | 测试用例清单和预期结果 |
+| TEST_REPORT | `wiki/reference/TEST_REPORT_<日期>.md` | 测试报告输出文件 |
+| BUGS.md | `wiki/issues/BUGS.md` | Bug 记录（新增问题写入） |
+| SOLVED_BUGS.md | `wiki/issues/SOLVED_BUGS.md` | 已解决的 Bug |
 
 ---
 
@@ -52,7 +52,7 @@ hit prefix          # 应输出安装根目录
 
 ### Step 2：读取测试流程文档
 
-读取 `docs/bugs/TEST_FLOW.md`，确认：
+读取 `wiki/spec/TEST_FLOW.md`，确认：
 
 - 当前需要执行的测试章节
 - 各命令的预期结果
@@ -78,12 +78,12 @@ hit <command> 2>&1
 
 ### Step 4：生成测试报告
 
-将所有测试结果写入 `docs/bugs/REPORT.md`，格式如下：
+将所有测试结果写入 `wiki/reference/TEST_REPORT_<日期>.md`（日期取执行当天，如 `TEST_REPORT_2026-07-11.md`），格式如下：
 
 ```markdown
 # Hit 实测报告（自动批量执行）
 > 生成时间: <日期>
-> 按 TEST_FLOW.md 顺序，stdout 入本文件，stderr(WARN) 入 REPORT_warn.log。
+> 按 TEST_FLOW.md 顺序，stdout 入本文件，stderr(WARN) 入 TEST_REPORT_<日期>_warn.log。
 > 跳过: §1/§15/§12.3.1/§20/§14.2/§14.4/§19.4
 
 
@@ -97,7 +97,7 @@ hit <command> 2>&1
 
 ### Step 5：更新 Bug 记录
 
-对比测试结果与预期结果，将新发现的 bug 追加到 `docs/bugs/BUGS.md`。**注意**：
+对比测试结果与预期结果，将新发现的 bug 追加到 `wiki/issues/BUGS.md`。**注意**：
 
 - **不删除旧内容**：只插入新 bug，保留已有记录
 - **严重程度标记**：用 ⭐ 表示严重程度（1-5 个）
@@ -182,5 +182,5 @@ hit <command> 2>&1
 2. **权限**：所有命令在普通用户权限下运行，无需管理员
 3. **环境变量**：确保 `hit` 命令在 PATH 中，可用 `hit --version` 验证
 4. **网络**：测试需要网络连接（bucket 克隆、软件下载）
-5. **报告覆盖**：每次测试覆盖写入 REPORT.md，保留历史结果需手动备份
+5. **报告留档**：报告文件名带执行日期（`TEST_REPORT_<日期>.md`），每轮实测各自留档，不再覆盖历史结果
 6. **中文错误消息**：hit 命令输出的错误消息使用中文，记录时保持原样

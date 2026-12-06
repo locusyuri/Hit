@@ -73,7 +73,7 @@ use_skill name: security-reviewer
 
 ### Step 1：确认审查范围
 
-读取 `docs/TODO.md` 中对应的 Phase/模块章节（如 `### 1.2 hit-core/manifest`），
+读取 `wiki/plan/TODO.md` 中对应的 Phase/模块章节（如 `### 1.2 hit-core/manifest`），
 确定：
 
 - 哪些任务标注了 ✅（应该完成）
@@ -128,7 +128,7 @@ cargo test -p <crate-name>
 
 - 报告必须包含 `## 📋 用户意见` 章节，内容先留空，等待用户填写
 - 顶部必须包含免责声明
-- 报告写入 `docs/notes/review/REVIEW_YYYY-MM-DD[-<phase>].md`
+- 报告写入 `wiki/issues/REVIEWS/REVIEW_X.Y.md`（X.Y 为被审查的 Phase 编号，与既有报告一致）
 
 ---
 

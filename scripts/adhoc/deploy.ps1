@@ -7,7 +7,7 @@ if (Test-Path $testDir) {
 }
 
 Write-Host "运行安装脚本..."
-$installScript = 'C:\Repos\Hit\scripts\install-hit.ps1'
+$installScript = 'C:\Repos\Hit\scripts\setup\install-hit.ps1'
 & $installScript -Path $testDir -FromLocal 'C:\Repos\Hit\target\release\hit.exe' -NonInteractive -Force 2>&1
 
 Write-Host ""

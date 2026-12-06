@@ -10,7 +10,7 @@
     install-hit.ps1 的本地模式要求 hit.exe 与 hit-shim.exe 同目录，故此处必须同时产出二者。
 
     用法：
-        .\scripts\release.ps1
+        .\scripts\ci\release.ps1
 #>
 
 $ErrorActionPreference = 'Stop'
@@ -27,7 +27,7 @@ function Get-FileSha256 { param([string]$Path)
 # ── 编译 ──────────────────────────────────────────────────────────────
 
 Write-Step "编译 release 产物（hit-cli + hit-shim）..."
-$repoRoot = Split-Path (Split-Path $MyInvocation.MyCommand.Path -Parent) -Parent
+$repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 Set-Location $repoRoot
 
 cargo build --release -p hit-cli -p hit-shim
@@ -37,7 +37,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # ── 复制到 scripts/ ───────────────────────────────────────────────────
 
-$scriptsDir = Split-Path $MyInvocation.MyCommand.Path
+$scriptsDir = Split-Path $PSScriptRoot -Parent   # 产物落在 scripts/ 根，便于手动上传到 Release
 $assets = @(
     @{ Name = 'hit.exe';       Src = "target\release\hit.exe" },
     @{ Name = 'hit-shim.exe';  Src = "target\release\hit-shim.exe" }

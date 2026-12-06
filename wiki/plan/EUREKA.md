@@ -58,8 +58,8 @@
 
 | 脚本 | 模式 | 行为 |
 |------|------|------|
-| `scripts\uninstall-env.ps1` | 模式1：只清理环境变量 | 删除 `HIT_ROOT` 环境变量 + 从 PATH 移除 Hit 根目录和 shims 目录，**不删除文件和已安装软件** |
-| `scripts\uninstall-hit.ps1` | 模式2：彻底卸载 | 删除 `<root>/` 整个目录（含 apps/shims/cache/buckets/config.json）+ 清理环境变量，需两次确认 |
+| `scripts\maintenance\uninstall-env.ps1` | 模式1：只清理环境变量 | 删除 `HIT_ROOT` 环境变量 + 从 PATH 移除 Hit 根目录和 shims 目录，**不删除文件和已安装软件** |
+| `scripts\maintenance\uninstall-hit.ps1` | 模式2：彻底卸载 | 删除 `<root>/` 整个目录（含 apps/shims/cache/buckets/config.json）+ 清理环境变量，需两次确认 |
 
 **设计理由**：
 - 安装和卸载对称：安装用 `install-hit.ps1`，卸载用 `uninstall-hit.ps1`，用户体验一致

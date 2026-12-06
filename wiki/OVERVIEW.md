@@ -147,10 +147,10 @@ wiki/
 
 1. **改任务 / 进度** → 同步 `plan/TODO.md`（逐项状态）与 `plan/OVERVIEW.md`（阶段进度）。
 2. **改技术栈** → 同步 `spec/TECH_STACK.md`。
-3. **改构建 / 测试命令** → 同步 `spec/DEV_FLOW.md` 与 `spec/TEST_FLOW.md`（`scripts/run-tests.ps1` 依赖后者）。
+3. **改构建 / 测试命令** → 同步 `spec/DEV_FLOW.md` 与 `spec/TEST_FLOW.md`（`scripts/test/run-tests.ps1` 依赖后者）。
 4. **改 manifest 解析** → 同步 `spec/MANIFEST_FORMAT.md`。
 5. **完成一个阶段** → 评审报告写入 `issues/REVIEWS/REVIEW_X.Y.md`，结论回写 `TODO.md` / `PROJECT.md`。
-6. **重命名或删除文档 → 全仓 grep 旧文件名，把引用一并改掉**（`docs/` → `wiki/` 迁移涉及 8 个外部文件：AGENTS.md、README.md、`.agents/commands/run-phase.md`、4 个 skill、`scripts/run-tests.ps1`）。
+6. **重命名或删除文档 → 全仓 grep 旧文件名，把引用一并改掉**（`docs/` → `wiki/` 迁移涉及 8 个外部文件：AGENTS.md、README.md、`.agents/commands/run-phase.md`、4 个 skill、`scripts/test/run-tests.ps1`）。
 7. **作废文档** → 原地留档 + `status: outdated` 横幅，不删除（历史可追溯）。
 8. **凭据永不进 wiki** —— 密钥、口令走密钥管理，文档只写"在哪取"，不写值。
 

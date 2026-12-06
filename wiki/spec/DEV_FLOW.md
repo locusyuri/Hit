@@ -31,25 +31,25 @@ cargo test --package hit-core
 ## 4. 发布
 
 ```powershell
-.\scripts\release.ps1 --version 0.1.0
+.\scripts\ci\release.ps1 --version 0.1.0
 ```
 
 ## 5. 一键安装脚本
 
-`scripts/install-hit.ps1` 为最终用户提供 `irm get.hit.sh | iex` 风格的安装体验。
+`scripts/setup/install-hit.ps1` 为最终用户提供 `irm get.hit.sh | iex` 风格的安装体验。
 
 ```powershell
 # 默认安装到 $HOME\.hit（从 GitHub Releases 下载）
-.\scripts\install-hit.ps1
+.\scripts\setup\install-hit.ps1
 
 # 自定义路径 + 镜像
-.\scripts\install-hit.ps1 -Path D:\hit -Mirror tuna
+.\scripts\setup\install-hit.ps1 -Path D:\hit -Mirror tuna
 
 # 本地预编译二进制安装（开发调试用）
-.\scripts\install-hit.ps1 -FromLocal .\target\release\hit.exe
+.\scripts\setup\install-hit.ps1 -FromLocal .\target\release\hit.exe
 
 # 强制覆盖
-.\scripts\install-hit.ps1 -Force
+.\scripts\setup\install-hit.ps1 -Force
 ```
 
 **脚本职责**：

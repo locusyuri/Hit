@@ -21,10 +21,10 @@
 
 ```powershell
 # 交互式安装（推荐）
-.\scripts\install-hit.ps1
+.\scripts\setup\install-hit.ps1
 
 # 指定镜像和版本
-.\scripts\install-hit.ps1 -Mirror github -Version 1.0.0
+.\scripts\setup\install-hit.ps1 -Mirror github -Version 1.0.0
 ```
 
 ### 从源码构建
@@ -38,7 +38,7 @@ cargo build --release -p hit-cli -p hit-shim
 #   hit-shim.exe    ~214 KB  shim 代理
 ```
 
-> 构建后可通过 `.\scripts\install-hit.ps1 -FromLocal .\target\release\hit.exe` 安装到本地。
+> 构建后可通过 `.\scripts\setup\install-hit.ps1 -FromLocal .\target\release\hit.exe` 安装到本地。
 
 ## 常用命令
 
@@ -82,8 +82,12 @@ hit/
 │   ├── hit-shim/        # Shim 代理（零外部依赖，~200KB）
 │   └── hit-test-utils/  # 共享测试 fixture
 ├── wiki/                # 项目文档与审查报告
-├── scripts/
-│   └── install-hit.ps1  # 安装脚本（交互式/静默）
+├── scripts/            # 脚本与工程资产（索引见 scripts/README.md）
+│   ├── setup/          # 安装与自更新
+│   ├── maintenance/    # 卸载与清理
+│   ├── ci/             # 发布构建
+│   ├── test/           # 实测入口
+│   └── adhoc/          # 一次性调试脚本
 ├── ref/                 # Scoop / Hok 参考实现
 └── .cnb.yml             # CNB 云原生构建配置
 ```

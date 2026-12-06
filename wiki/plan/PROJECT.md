@@ -126,21 +126,24 @@ hit/
 ├── LICENSE                       # 开源许可证
 ├── .gitignore                    # Git 忽略配置
 │
-├── docs/                         # 项目文档
-│   ├── OVERVIEW.md               # 文档总入口（本文件所处位置）
-│   ├── TODO.md                   # 实现任务清单（Phase 1-3 权威）
-│   ├── plan/                     # 项目规划
+├── wiki/                         # 项目文档（结构说明见 wiki/OVERVIEW.md）
+│   ├── OVERVIEW.md               # 文档总入口
+│   ├── plan/                     # 规划
+│   │   ├── OVERVIEW.md           # 阶段进度权威
 │   │   ├── PROJECT.md            # 项目描述（本文件）
+│   │   ├── TODO.md               # 实现任务清单（Phase 1-3 权威）
 │   │   └── EUREKA.md             # 灵感速记
-│   ├── guides/                   # 开发指南
+│   ├── issues/                   # 日志
+│   │   ├── BUGS.md               # 活跃 Bug
+│   │   ├── SOLVED_BUGS.md        # 已修复 Bug
+│   │   └── REVIEWS/              # 评审记录 REVIEW_X.Y.md
+│   ├── spec/                     # 规范
+│   │   ├── TECH_STACK.md         # 技术栈清单
 │   │   ├── DEV_FLOW.md           # 开发流程
-│   │   └── TECH_STACK.md         # 技术栈清单
-│   ├── spec/                     # 规范与参考
+│   │   ├── TEST_FLOW.md          # 实测流程
 │   │   ├── MANIFEST_FORMAT.md    # Manifest 清单格式
 │   │   └── REFERENCE_PROJECTS.md # 参考项目
-│   └── review/                   # 评审记录
-│       ├── REVIEW_1.1.md
-│       └── REVIEW_1.2.md
+│   └── reference/                # 原始输入（只读）
 │
 ├── crates/                       # Rust 工作区子模块
 │   │
@@ -319,12 +322,12 @@ C:\Users\<username>\.hit\
 
 | 目录 | 来源 | 用途 |
 |------|------|------|
-| [`ref/Scoop/`](../ref/Scoop/) | [Scoop PowerShell](https://github.com/ScoopInstaller/Scoop) | 原版 Scoop 实现 |
-| [`ref/Main/`](../ref/Main/) | [Scoop Main Bucket](https://github.com/ScoopInstaller/Main) | 官方软件清单，兼容性测试 |
-| [`ref/Hok/`](../ref/Hok/) | [hok](https://github.com/chawyehsu/hok) | Rust 实现的 Scoop 替代品（较久未更新） |
+| [`ref/Scoop/`](../../ref/Scoop/) | [Scoop PowerShell](https://github.com/ScoopInstaller/Scoop) | 原版 Scoop 实现 |
+| [`ref/Main/`](../../ref/Main/) | [Scoop Main Bucket](https://github.com/ScoopInstaller/Main) | 官方软件清单，兼容性测试 |
+| [`ref/Hok/`](../../ref/Hok/) | [hok](https://github.com/chawyehsu/hok) | Rust 实现的 Scoop 替代品（较久未更新） |
 
 详情见 [REFERENCE_PROJECTS.md](../spec/REFERENCE_PROJECTS.md)。
 
 ---
 
-> 开发推进：[TODO.md](./TODO.md) | 灵感记录：[EUREKA.md](./EUREKA.md) | 开发流程：[DEV_FLOW.md](../guides/DEV_FLOW.md) | 技术栈：[TECH_STACK.md](../guides/TECH_STACK.md)
+> 开发推进：[TODO.md](./TODO.md) | 灵感记录：[EUREKA.md](./EUREKA.md) | 开发流程：[DEV_FLOW.md](../spec/DEV_FLOW.md) | 技术栈：[TECH_STACK.md](../spec/TECH_STACK.md)
